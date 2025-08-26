@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+
+model Users {
+  id          Int         @id @default(autoincrement())
+  email       String      @unique
+  name        String?
+  password    String?
+  score       Int         @default(0)
+  createdAt   DateTime  @default(now())
+  discounts   Discounts[]
+}
+
+model Discounts {
+  id            Int       @id @default(autoincrement())
+  title         String
+  description   String?
+  cost          Float
+  sale          Int
+  cat           Int
+  address       String
+  latitude      Float
+  longitude     Float
+  image         String
+  deadLine      DateTime
+  createdAt     DateTime  @default(now())
+  author        Users     @relation(fields: [authorId], references: [id])
+  authorId      Int
+}
+
+model Errors {
+  id            Int         @id @default(autoincrement())
+  description   Json? 
+  createdAt     DateTime    @default(now())
+}
